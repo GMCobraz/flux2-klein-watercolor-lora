@@ -1,0 +1,13 @@
+{
+  "seeds": [1, 2, 3],
+  "prompts": [
+    "a lighthouse on a cliff at dusk",
+    "a bowl of ramen on a wooden table",
+    "a red fox sitting in a snowy forest",
+    "a city street with bicycles after rain",
+    "a portrait of an elderly fisherman",
+    "a cozy cabin by a lake in autumn",
+    "an astronaut walking through a market",
+    "a vase of sunflowers on a windowsill"
+  ]
+}

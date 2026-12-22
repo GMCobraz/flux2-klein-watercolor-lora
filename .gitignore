@@ -1,0 +1,31 @@
+# model weights and checkpoints (too large for GitHub; publish on Hugging Face if you want to share them)
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+
+# training and evaluation output
+outputs/
+output/
+backup/
+*.log
+backup.zip
+
+# secrets and local config
+.env
+*.env
+*token*
+.claude/
+
+# python and notebooks
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# data that must not be published
+data/rejected/
+data/original_uncropped/
+data/train (Copy)/

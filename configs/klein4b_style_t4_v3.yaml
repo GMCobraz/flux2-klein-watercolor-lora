@@ -1,0 +1,54 @@
+# v3 retrain (T4, bf16): same recipe as v2 (rank 32, lr 2e-4, 37 images) but SHORTER and with
+# dense checkpoints. v2 showed no style at step 500 and an overfit, prompt-ignoring style at 750,
+# so the best checkpoint is somewhere in between and was never saved. Here we save every 100 steps
+# and sample every 100 with a FIXED seed, so the samples are directly comparable.
+# Download the samples together with the checkpoints.
+job: extension
+config:
+  name: "klein4b_style_lora_v3"
+  process:
+    - type: diffusion_trainer
+      training_folder: "/workspace/output"
+      device: cuda:0
+      trigger_word: "ZST7LE"          # made-up token; must match prepare_dataset.py
+      network:
+        type: lora
+        linear: 32
+        linear_alpha: 32
+      save:
+        dtype: bf16
+        save_every: 100
+        max_step_saves_to_keep: 10
+      datasets:
+        - folder_path: "/workspace/data/train"
+          caption_ext: "txt"
+          caption_dropout_rate: 0.05
+          resolution: [512]
+      logging:
+        log_every: 10
+        verbose: false
+      train:
+        batch_size: 1
+        steps: 800
+        gradient_checkpointing: true
+        noise_scheduler: flowmatch
+        optimizer: adamw8bit
+        lr: 0.0002
+        dtype: bf16
+      model:
+        name_or_path: "black-forest-labs/FLUX.2-klein-base-4B"
+        arch: "flux2_klein_4b"
+        quantize: true
+        low_vram: true
+      sample:
+        sampler: flowmatch
+        sample_every: 100
+        width: 512
+        height: 512
+        prompts:
+          - "ZST7LE a lighthouse on a cliff at dusk"
+        neg: ""
+        seed: 42
+        walk_seed: false
+        guidance_scale: 4
+        sample_steps: 20
